@@ -1,0 +1,130 @@
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+// CLASS INDUK
+class Hewan {
+public:
+    string nama;
+    int umur;
+
+    Hewan(string nama, int umur) {
+        this->nama = nama;
+        this->umur = umur;
+    }
+
+    virtual void tampilkan() {
+        cout << "Nama Hewan: " << nama << endl;
+        cout << "Umur: " << umur << " tahun" << endl;
+    }
+};
+
+// CLASS TURUNAN 1
+class Kucing : public Hewan {
+public:
+    string warna;
+
+    Kucing(string nama, int umur, string warna)
+        : Hewan(nama, umur) {
+        this->warna = warna;
+    }
+
+    void tampilkan() override {
+        cout << "Jenis: Kucing" << endl;
+        Hewan::tampilkan();
+        cout << "Warna: " << warna << endl;
+    }
+};
+
+// CLASS TURUNAN 2
+class Anjing : public Hewan {
+public:
+    string ras;
+
+    Anjing(string nama, int umur, string ras)
+        : Hewan(nama, umur) {
+        this->ras = ras;
+    }
+
+    void tampilkan() override {
+        cout << "Jenis: Anjing" << endl;
+        Hewan::tampilkan();
+        cout << "Ras: " << ras << endl;
+    }
+};
+
+// CLASS PERAWATAN
+class Perawatan {
+public:
+    string jenisPerawatan;
+    string tanggal;
+
+    Perawatan(string jenis, string tgl) {
+        jenisPerawatan = jenis;
+        tanggal = tgl;
+    }
+
+    void tampilkan() {
+        cout << "Perawatan: " << jenisPerawatan << endl;
+        cout << "Tanggal: " << tanggal << endl;
+    }
+};
+
+// CLASS PEMILIK
+class Pemilik {
+public:
+    string namaPemilik;
+    vector<Hewan*> daftarHewan;
+    vector<Perawatan> daftarPerawatan;
+
+    Pemilik(string nama) {
+        namaPemilik = nama;
+    }
+
+    void tambahHewan(Hewan* hewan) {
+        daftarHewan.push_back(hewan);
+    }
+
+    void tambahPerawatan(Perawatan perawatan) {
+        daftarPerawatan.push_back(perawatan);
+    }
+
+    void tampilkanData() {
+        cout << "\nNama Pemilik: " << namaPemilik << endl;
+
+        cout << "\n=== DATA HEWAN ===" << endl;
+        for (Hewan* h : daftarHewan) {
+            h->tampilkan();
+            cout << "-----------------" << endl;
+        }
+
+        cout << "\n=== DATA PERAWATAN ===" << endl;
+        for (Perawatan p : daftarPerawatan) {
+            p.tampilkan();
+            cout << "-----------------" << endl;
+        }
+    }
+};
+
+// PROGRAM UTAMA
+int main() {
+
+    Kucing kucing1("Milo", 2, "Putih");
+    Anjing anjing1("Bruno", 3, "Bulldog");
+
+    Pemilik pemilik1("Khairun");
+
+    Perawatan rawat1("Vaksin", "10-12-2026");
+    Perawatan rawat2("Mandi", "15-12-2026");
+
+    pemilik1.tambahHewan(&kucing1);
+    pemilik1.tambahHewan(&anjing1);
+
+    pemilik1.tambahPerawatan(rawat1);
+    pemilik1.tambahPerawatan(rawat2);
+
+    pemilik1.tampilkanData();
+
+    return 0;
+}
